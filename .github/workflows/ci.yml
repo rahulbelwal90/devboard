@@ -47,7 +47,43 @@ jobs:
           tags: ${{ vars.DOCKERHUB_USERNAME }}/frontend:latest
           
       #push
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
 
+      - name: Setup Go lang
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.23'
+          go-version-file: 'go.mod'
+          cache-dependency-path: backend/go.sum
+
+      - name: Run Go formatter
+        run: go fmt
+        working-directory: backend
+
+      - name: Run Go vet
+        run: go vet
+        working-directory: backend
+
+      - name: Run tests
+        run: go test
+        working-directory: backend
+      
+      - name: Docker Setup [Login to Docker Hub]
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          
+      - name: Build and Push
+        uses: docker/build-push-action@v7
+        with:
+          context: ./backend
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/backend:latest
   #backend:
    # steps:
    #   -lint
