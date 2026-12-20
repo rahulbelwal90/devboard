@@ -26,6 +26,7 @@ ENV VITE_OTEL_ENABLED=$VITE_OTEL_ENABLED \
 
 RUN npm run build
 
+# hadolint ignore=DL3006
 FROM ${NODE_RUNTIME_IMAGE}
 
 WORKDIR /app

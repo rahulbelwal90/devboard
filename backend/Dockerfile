@@ -12,6 +12,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -o devboard-backend .
 
+# hadolint ignore=DL3006
 FROM ${GO_IMAGE}
 
 WORKDIR /app
