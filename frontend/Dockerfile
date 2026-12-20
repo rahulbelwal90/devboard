@@ -2,6 +2,7 @@
 ARG NODE_BUILD_IMAGE=dhi.io/node:26-dev
 ARG NODE_RUNTIME_IMAGE=dhi.io/node:26
 
+# hadolint ignore=DL3006
 FROM ${NODE_BUILD_IMAGE} AS build
 
 WORKDIR /app

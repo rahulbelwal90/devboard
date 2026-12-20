@@ -1,6 +1,7 @@
 # Override GO_IMAGE for local builds without a dhi.io login (see .env.example).
 ARG GO_IMAGE=dhi.io/golang:1-alpine
 
+# hadolint ignore=DL3006
 FROM ${GO_IMAGE} AS builder
 
 WORKDIR /app
